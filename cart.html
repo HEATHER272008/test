@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Aurevia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="Aurevia Logo"></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+      <li><a href="login.html" id="login-btn">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="cart-section">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <div class="cart-total">Total: $<span id="total-price">0.00</span></div>
+  <button id="clear-cart">Clear Cart</button>
+  <button id="checkout-btn">Checkout</button>
+</section>
+
+<div id="checkout-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Checkout</h3>
+    <label>Delivery Address:</label>
+    <input type="text" id="address" placeholder="Enter your address">
+    <label>Payment Method:</label>
+    <select id="payment-method">
+      <option value="cod">Cash on Delivery</option>
+      <option value="online">Online Payment</option>
+    </select>
+    <button id="place-order">Place Order</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

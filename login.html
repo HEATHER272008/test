@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurevia — Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="header-nav">
+        <div class="nav-left"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="shop.html">Shop</a></div>
+        <div class="nav-center"><a href="index.html" class="logo-link"><img src="images/logo.png" class="logo-img"></a></div>
+        <div class="nav-right"><button id="cartBtnLogin" class="cart-btn">🛒 <span id="cart-count-login">0</span></button></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container center-content">
+    <section class="auth-card card card-elevated">
+      <h2>Login to Aurevia</h2>
+      <form id="loginForm">
+        <label>Username</label>
+        <input id="loginUsername" type="text" required>
+        <label>Password</label>
+        <input id="loginPassword" type="password" required>
+        <div class="form-row" style="display:flex;gap:10px;margin-top:10px">
+          <button class="btn" type="submit">Login</button>
+          <a class="btn ghost" href="signup.html">Signup</a>
+        </div>
+        <p id="loginMsg" class="muted"></p>
+      </form>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-header"><strong>Your Cart</strong><button id="closeCartLogin">✕</button></div>
+    <div id="drawerBodyLogin" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-total"><span>Total</span><strong id="drawerTotalLogin">$0.00</strong></div>
+      <div class="drawer-actions">
+        <button id="drawerClearLogin" class="btn ghost">Clear</button>
+        <button id="drawerCheckoutLogin" class="btn">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">© <span id="year-login"></span> Aurevia</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('loginForm');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('loginUsername').value.trim();
+        const p = document.getElementById('loginPassword').value;
+        const res = appLogin(u, p); // uses shared function
+        const msg = document.getElementById('loginMsg');
+        if (res.ok) {
+          msg.textContent = 'Logged in — redirecting...';
+          setTimeout(() => window.location.href = 'index.html', 700);
+        } else {
+          msg.textContent = res.message;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurevia — Signup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="header-nav">
+        <div class="nav-left"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="shop.html">Shop</a></div>
+        <div class="nav-center"><a href="index.html" class="logo-link"><img src="images/logo.png" class="logo-img"></a></div>
+        <div class="nav-right"><button id="cartBtnSignup" class="cart-btn">🛒 <span id="cart-count-signup">0</span></button></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container center-content">
+    <section class="auth-card card card-elevated">
+      <h2>Create an account</h2>
+      <form id="signupForm">
+        <label>Username</label>
+        <input id="signupUsername" type="text" required>
+        <label>Email</label>
+        <input id="signupEmail" type="email">
+        <label>Password</label>
+        <input id="signupPassword" type="password" required>
+        <div class="form-row" style="display:flex;gap:10px;margin-top:10px">
+          <button class="btn" type="submit">Signup</button>
+          <a class="btn ghost" href="login.html">Login</a>
+        </div>
+        <p id="signupMsg" class="muted"></p>
+      </form>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-header"><strong>Your Cart</strong><button id="closeCartSignup">✕</button></div>
+    <div id="drawerBodySignup" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-total"><span>Total</span><strong id="drawerTotalSignup">$0.00</strong></div>
+      <div class="drawer-actions">
+        <button id="drawerClearSignup" class="btn ghost">Clear</button>
+        <button id="drawerCheckoutSignup" class="btn">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">© <span id="year-signup"></span> Aurevia</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('signupForm');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('signupUsername').value.trim();
+        const p = document.getElementById('signupPassword').value;
+        const email = document.getElementById('signupEmail').value.trim();
+        const res = appSignup(u, email, p);
+        const msg = document.getElementById('signupMsg');
+        if (res.ok) {
+          msg.textContent = 'Account created — redirecting...';
+          setTimeout(() => window.location.href = 'index.html', 800);
+        } else {
+          msg.textContent = res.message;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

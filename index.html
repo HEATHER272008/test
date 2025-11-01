@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurevia — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <img src="images/logo.png" alt="Aurevia" class="preloader-logo" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 80%22><rect width=%22100%25%22 height=%22100%25%22 fill=%23fff6f6/%3E><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2228%22 fill=%22%236d28d9%22 font-family=%22Georgia,serif%22%3EAUREVIA</text></svg>'">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="header-nav">
+        <div class="nav-left">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="shop.html">Shop</a>
+        </div>
+
+        <div class="nav-center">
+          <a href="index.html" class="logo-link">
+            <img src="images/logo.png" alt="Aurevia" class="logo-img" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 80%22><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2224%22 fill=%22%238a6d2e%22 font-family=%22Playfair+Display,serif%22 font-weight=%22700%22%3EAUREVIA</text></svg>'">
+          </a>
+        </div>
+
+        <div class="nav-right">
+          <div class="nav-link dropdown">
+            <button class="dropdown-btn">Categories ▾</button>
+            <div class="dropdown-menu">
+              <a href="shop.html?cat=Men">Men</a>
+              <a href="shop.html?cat=Women">Women</a>
+              <a href="shop.html?cat=Rings">Rings</a>
+              <a href="shop.html?cat=Bracelet">Bracelet</a>
+              <a href="shop.html?cat=Necklace">Necklace</a>
+              <a href="shop.html?cat=Bangles">Bangles</a>
+            </div>
+          </div>
+          <a class="nav-link" href="login.html">Login</a>
+          <button id="cartBtn" class="cart-btn" aria-label="Open cart">🛒 <span id="cart-count">0</span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <!-- HERO / ABOUT -->
+    <section class="hero about-hero">
+      <div class="hero-left">
+        <h1 class="hero-title">Aurevia — Timeless Accessories</h1>
+        <p class="hero-sub">Handcrafted jewelry & elegant accessories inspired by royalty. Curated for those who appreciate refined style.</p>
+        <div class="hero-cta">
+          <a class="btn" href="shop.html">Shop Collection</a>
+          <a class="btn ghost" href="shop.html?cat=Women">SHOP NOW</a>
+        </div>
+        <div class="about-excerpt card card-elevated">
+          <h3>About Aurevia</h3>
+          <p>We blend classic craftsmanship with contemporary design. From rings to bangles, every piece is crafted to make you feel regal.</p>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="https://tmuploader.s3.us-west-1.amazonaws.com/1519369-1542038146128_01.jpg?width=1096" alt="Aurevia hero" class="hero-image" />
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="section">
+      <h2 class="section-title">Featured</h2>
+      <div id="featuredGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- CART DRAWER -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <strong>Your Cart</strong>
+      <button id="closeCart" aria-label="Close">✕</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-total"><span>Total</span><strong id="drawerTotal">$0.00</strong></div>
+      <div class="drawer-actions">
+        <button id="drawerClear" class="btn ghost">Clear</button>
+        <button id="drawerCheckout" class="btn">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Aurevia</div>
+      <div class="muted">Royal accessories — demo</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Initialize home-specific rendering
+    document.addEventListener('DOMContentLoaded', () => {
+      if (document.getElementById('featuredGrid')) {
+        // show first 6 products as featured
+        const featured = AUREVIA_PRODUCTS.slice(0, 6);
+        const grid = document.getElementById('featuredGrid');
+        featured.forEach(p => grid.appendChild(createProductCard(p)));
+      }
+    });
+  </script>
+</body>
+</html>

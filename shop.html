@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurevia — Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PRELOADER (same file not required on every page but safe) -->
+  <div id="preloader" class="preloader" style="display:none">
+    <div class="preloader-inner">
+      <img src="images/logo.png" alt="Aurevia" class="preloader-logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- HEADER (same structure) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="header-nav">
+        <div class="nav-left">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link active" href="shop.html">Shop</a>
+        </div>
+
+        <div class="nav-center">
+          <a href="index.html" class="logo-link"><img src="images/logo.png" alt="Aurevia" class="logo-img"></a>
+        </div>
+
+        <div class="nav-right">
+          <div class="nav-link dropdown">
+            <button class="dropdown-btn">Categories ▾</button>
+            <div class="dropdown-menu">
+              <a href="shop.html?cat=Men">Men</a>
+              <a href="shop.html?cat=Women">Women</a>
+              <a href="shop.html?cat=Rings">Rings</a>
+              <a href="shop.html?cat=Bracelet">Bracelet</a>
+              <a href="shop.html?cat=Necklace">Necklace</a>
+              <a href="shop.html?cat=Bangles">Bangles</a>
+            </div>
+          </div>
+          <a class="nav-link" href="login.html">Login</a>
+          <button id="cartBtnShop" class="cart-btn">🛒 <span id="cart-count-shop">0</span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="shop-top">
+      <h1 class="section-title">Shop</h1>
+
+      <div class="shop-controls">
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Search products, categories..." />
+        </div>
+
+        <div class="category-row">
+          <button class="cat-tile" data-cat="All"><img src="images/all.jpg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22100%25%22 height=%22100%25%22 fill=%23f3f2ef /></svg>'"><span>All</span></button>
+          <button class="cat-tile" data-cat="Men"><img src="images/men.jpg" onerror="this.src='https://via.placeholder.com/120'"><span>Men</span></button>
+          <button class="cat-tile" data-cat="Women"><img src="images/women.jpg" onerror="this.src='https://via.placeholder.com/120'"><span>Women</span></button>
+          <button class="cat-tile" data-cat="Rings"><img src="images/rings.jpg" onerror="this.src='https://via.placeholder.com/120'"><span>Rings</span></button>
+          <button class="cat-tile" data-cat="Bracelet"><img src="images/bracelets.jpg" onerror="this.src='https://via.placeholder.com/120'"><span>Bracelet</span></button>
+          <button class="cat-tile" data-cat="Necklace"><img src="images/necklace.jpg" onerror="this.src='https://via.placeholder.com/120'"><span>Necklace</span></button>
+          <button class="cat-tile" data-cat="Bangles"><img src="images/bangles.jpg" onerror="this.src='https://via.placeholder.com/120'"><span>Bangles</span></button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- CART DRAWER (same IDs so script.js works) -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <strong>Your Cart</strong>
+      <button id="closeCartShop">✕</button>
+    </div>
+    <div id="drawerBodyShop" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="drawer-total"><span>Total</span><strong id="drawerTotalShop">$0.00</strong></div>
+      <div class="drawer-actions">
+        <button id="drawerClearShop" class="btn ghost">Clear</button>
+        <button id="drawerCheckoutShop" class="btn">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year-shop"></span> Aurevia</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Shop page: render products and wire search & category tiles
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const initialCat = params.get('cat') || 'All';
+      // show products
+      appRenderProducts('#productGrid', initialCat);
+
+      // wire category tiles
+      document.querySelectorAll('.cat-tile').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const cat = btn.dataset.cat;
+          appRenderProducts('#productGrid', cat);
+        });
+      });
+
+      // search
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        let timer = null;
+        searchInput.addEventListener('input', () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            const q = searchInput.value.trim();
+            // filter by name or category
+            appRenderProducts('#productGrid', 'All', 'featured', q);
+          }, 200);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
